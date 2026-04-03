@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Upside Down Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Special+Elite&family=Oswald:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ░░ AMBIENT PARTICLES ░░ -->
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <!-- ░░ CHRISTMAS LIGHTS ░░ -->
+  <div class="lights-strip" aria-hidden="true" id="lightsStrip"></div>
+
+  <!-- ════════════════════════════════════
+       SCREEN 1 — HOME
+  ═════════════════════════════════════ -->
+  <section class="screen active" id="screenHome">
+    <div class="home-inner">
+      <div class="flicker-wrap">
+        <h1 class="game-title">THE UPSIDE DOWN<span class="title-sub">Q U I Z</span></h1>
+      </div>
+      <p class="home-sub">Do you dare enter the Upside Down?<br>Choose your category — if you survive…</p>
+
+      <div class="category-grid" id="categoryGrid">
+        <!-- injected by JS -->
+      </div>
+
+      <button class="btn-main" id="btnStartHome" disabled>
+        <span class="btn-text">ENTER THE GATE</span>
+        <span class="btn-glow"></span>
+      </button>
+
+      <p class="pick-hint" id="pickHint">↑ Pick a category first ↑</p>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       SCREEN 2 — QUIZ
+  ═════════════════════════════════════ -->
+  <section class="screen" id="screenQuiz">
+
+    <!-- Top bar -->
+    <div class="quiz-topbar">
+      <div class="meta-left">
+        <span class="cat-badge" id="catBadge">CATEGORY</span>
+        <span class="q-counter" id="qCounter">Q 1 / 10</span>
+      </div>
+      <div class="score-pill" id="scorePill">⚡ 0</div>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+      <div class="progress-ghost" id="progressGhost"></div>
+    </div>
+
+    <!-- Timer -->
+    <div class="timer-row">
+      <svg class="timer-ring" viewBox="0 0 60 60" aria-hidden="true">
+        <circle class="ring-bg" cx="30" cy="30" r="26"/>
+        <circle class="ring-fill" id="ringFill" cx="30" cy="30" r="26"/>
+      </svg>
+      <span class="timer-num" id="timerNum">15</span>
+    </div>
+
+    <!-- Question card -->
+    <div class="q-card" id="qCard">
+      <p class="q-category-tag" id="qTag">STRANGER THINGS</p>
+      <p class="q-text" id="qText">Loading question…</p>
+    </div>
+
+    <!-- Answer options -->
+    <div class="options-grid" id="optionsGrid">
+      <!-- injected -->
+    </div>
+
+    <!-- Feedback bar -->
+    <div class="feedback-bar" id="feedbackBar">
+      <span class="feedback-icon" id="feedbackIcon"></span>
+      <span class="feedback-msg" id="feedbackMsg"></span>
+    </div>
+
+  </section>
+
+  <!-- ════════════════════════════════════
+       SCREEN 3 — RESULTS
+  ═════════════════════════════════════ -->
+  <section class="screen" id="screenResults">
+    <div class="results-inner">
+
+      <div class="results-badge" id="resultsBadge">
+        <span class="results-emoji" id="resultsEmoji">🔦</span>
+      </div>
+
+      <h2 class="results-title" id="resultsTitle">SURVIVED!</h2>
+      <p class="results-sub" id="resultsSub">The Mind Flayer is impressed.</p>
+
+      <div class="score-display">
+        <span class="score-big" id="scoreBig">0</span>
+        <span class="score-denom" id="scoreDenom">/ 10</span>
+      </div>
+
+      <div class="score-breakdown" id="scoreBreakdown">
+        <!-- injected -->
+      </div>
+
+      <!-- Stat pills -->
+      <div class="stat-row">
+        <div class="stat-pill">
+          <span class="stat-val" id="statCorrect">0</span>
+          <span class="stat-lbl">CORRECT</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-val" id="statWrong">0</span>
+          <span class="stat-lbl">WRONG</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-val" id="statPct">0%</span>
+          <span class="stat-lbl">ACCURACY</span>
+        </div>
+      </div>
+
+      <div class="results-btns">
+        <button class="btn-main" id="btnRestart">
+          <span class="btn-text">PLAY AGAIN</span>
+          <span class="btn-glow"></span>
+        </button>
+        <button class="btn-secondary" id="btnChangeCategory">
+          CHANGE CATEGORY
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
